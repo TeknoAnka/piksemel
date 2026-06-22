@@ -38,6 +38,7 @@
 #include <stdio.h>
 #include <errno.h>
 #include "iksemel.h"
+#include <sys/types.h>
 
 /*****  malloc wrapper  *****/
 
@@ -129,16 +130,17 @@ iks_strlen (const char *src)
 /*****  XML Escaping  *****/
 
 char *
-iks_escape (ikstack *s, char *src, size_t len)
+iks_escape (ikstack *s, char *src, ssize_t len)
 {
 	char *ret;
-	int i, j, nlen;
+	size_t j = 0;
 
 	if (!src || !s) return NULL;
 	if (len == -1) len = strlen (src);
 
-	nlen = len;
-	for (i=0; i<len; i++) {
+	ssize_t nlen = len;
+
+	for (ssize_t i = 0; i < len; i++) {
 		switch (src[i]) {
 		case '&': nlen += 4; break;
 		case '<': nlen += 3; break;
@@ -152,7 +154,7 @@ iks_escape (ikstack *s, char *src, size_t len)
 	ret = iks_stack_alloc (s, nlen + 1);
 	if (!ret) return NULL;
 
-	for (i=j=0; i<len; i++) {
+	for (ssize_t i = 0; i < len; i++) {
 		switch (src[i]) {
 		case '&': memcpy (&ret[j], "&amp;", 5); j += 5; break;
 		case '\'': memcpy (&ret[j], "&apos;", 6); j += 6; break;
@@ -168,10 +170,10 @@ iks_escape (ikstack *s, char *src, size_t len)
 }
 
 char *
-iks_unescape (ikstack *s, char *src, size_t len)
+iks_unescape (ikstack *s, char *src, ssize_t len)
 {
-	int i,j;
 	char *ret;
+	ssize_t j = 0;
 
 	if (!s || !src) return NULL;
 	if (!strchr (src, '&')) return src;
@@ -180,7 +182,7 @@ iks_unescape (ikstack *s, char *src, size_t len)
 	ret = iks_stack_alloc (s, len + 1);
 	if (!ret) return NULL;
 
-	for (i=j=0; i<len; i++) {
+	for (ssize_t i = 0; i < len; i++) {
 		if (src[i] == '&') {
 			i++;
 			if (strncmp (&src[i], "amp;", 4) == 0) {
@@ -551,7 +553,7 @@ static int
 stack_expand (iksparser *prs, int len)
 {
 	size_t need;
-	off_t diff;
+	ptrdiff_t diff;
 	char *tmp;
 	need = len - (prs->stack_max - prs->stack_pos);
 	if (need < prs->stack_max) {
@@ -568,8 +570,7 @@ stack_expand (iksparser *prs, int len)
 	prs->stack_max = need;
 	prs->tag_name += diff;
 	if (prs->attflag != 0) {
-		int i = 0;
-		while (i < (prs->attmax * 2)) {
+		for (unsigned int i = 0; i < (prs->attmax * 2); i++) {
 			if (prs->atts[i]) prs->atts[i] += diff;
 			i++;
 		}
@@ -1583,10 +1584,9 @@ escape_size (char *src, size_t len)
 {
 	size_t sz;
 	char c;
-	int i;
 
 	sz = 0;
-	for (i = 0; i < len; i++) {
+	for (size_t i = 0; i < len; i++) {
 		c = src[i];
 		switch (c) {
 			case '&': sz += 5; break;
@@ -1612,8 +1612,8 @@ static char *
 escape (char *dest, char *src, size_t len)
 {
 	char c;
-	int i;
-	int j = 0;
+	size_t i;
+	size_t j = 0;
 
 	for (i = 0; i < len; i++) {
 		c = src[i];

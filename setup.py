@@ -50,23 +50,25 @@ if 'dist' in sys.argv:
 
 elif 'test' in sys.argv:
     fail = 0
+    test_env = os.environ.copy()
+    test_env["PYTHONPATH"] = os.path.abspath(os.path.dirname(__file__)) + os.pathsep + test_env.get("PYTHONPATH", "")
     for test in os.listdir("tests"):
         if test.endswith(".py"):
-            if 0 != subprocess.call(["tests/" + test]):
+            if 0 != subprocess.call(["tests/" + test], env=test_env):
                 fail += 1
-                print test, "failed!"
+                print(test, "failed!")
     if not fail:
-        print "all tests passed :)"
+        print("all tests passed :)")
         sys.exit(0)
     sys.exit(1)
 
 
 class Install(install):
     def finalize_options(self):
-        # NOTE: for Pardus distribution
-        if os.path.exists("/etc/pardus-release"):
-            self.install_platlib = '$base/lib/pardus'
-            self.install_purelib = '$base/lib/pardus'
+        # NOTE: for LupuS distribution
+        if os.path.exists("/etc/lupus-release"):
+            self.install_platlib = '$base/lib/lupus'
+            self.install_purelib = '$base/lib/lupus'
         install.finalize_options(self)
     
     def run(self):

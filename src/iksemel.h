@@ -39,8 +39,8 @@ int iks_strcasecmp (const char *a, const char *b);
 int iks_strncmp (const char *a, const char *b, size_t n);
 int iks_strncasecmp (const char *a, const char *b, size_t n);
 size_t iks_strlen (const char *src);
-char *iks_escape (ikstack *s, char *src, size_t len);
-char *iks_unescape (ikstack *s, char *src, size_t len);
+char *iks_escape (ikstack *s, char *src, ssize_t len);
+char *iks_unescape (ikstack *s, char *src, ssize_t len);
 
 /*****  dom tree  *****/
 

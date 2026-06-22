@@ -43,90 +43,26 @@ typedef struct {
 static void Document_dealloc(Document *self);
 
 static PyTypeObject Document_type = {
-	PyObject_HEAD_INIT(NULL)
-	0,			/* ob_size */
-	"piksemel.Document",	/* tp_name */
-	sizeof(Document),	/* tp_basicsize */
-	0,			/* tp_itemsize */
-	(destructor)Document_dealloc,	/* tp_dealloc */
-	0,			/* tp_print */
-	0,			/* tp_getattr */
-	0,			/* tp_setattr  */
-	0,			/* tp_compare */
-	0,			/* tp_repr */
-	0,			/* tp_as_number */
-	0,			/* tp_as_sequence */
-	0,			/* tp_as_mapping */
-	0,			/* tp_hash */
-	0,			/* tp_call */
-	0,			/* tp_str */
-	0,			/* tp_getattro */
-	0,			/* tp_setattro */
-	0,			/* tp_as_buffer */
-	Py_TPFLAGS_DEFAULT,	/* tp_flags */
-	"XML doc object",	/* tp_doc */
-	0,			/* tp_traverse */
-	0,			/* tp_clear */
-	0,			/* tp_richcompare */
-	0,			/* tp_weaklistoffset */
-	0,			/* tp_iter */
-	0,			/* tp_iternext */
-	0,			/* tp_methods */
-	0,			/* tp_members */
-	0,			/* tp_getset */
-	0,			/* tp_base */
-	0,			/* tp_dict */
-	0,			/* tp_descr_get */
-	0,			/* tp_descr_set */
-	0,			/* tp_dictoffset */
-	0,			/* tp_init */
-	0,			/* tp_alloc */
-	0			/* tp_new */
+    PyVarObject_HEAD_INIT(NULL, 0)
+    .tp_name = "piksemel.Document",
+    .tp_basicsize = sizeof(Document),
+    .tp_dealloc = (destructor)Document_dealloc,
+    .tp_flags = Py_TPFLAGS_DEFAULT,
+    .tp_doc = "XML doc object",
+    .tp_new = PyType_GenericNew,
 };
 
 static PyObject *Iter_iter(Iter *self);
 static PyObject *Iter_next(Iter *self);
 
 static PyTypeObject Iter_type = {
-	PyObject_HEAD_INIT(NULL)
-	0,			/* ob_size */
-	"piksemel.Iter",	/* tp_name */
-	sizeof(Iter),		/* tp_basicsize */
-	0,			/* tp_itemsize */
-	0,			/* tp_dealloc */
-	0,			/* tp_print */
-	0,			/* tp_getattr */
-	0,			/* tp_setattr  */
-	0,			/* tp_compare */
-	0,			/* tp_repr */
-	0,			/* tp_as_number */
-	0,			/* tp_as_sequence */
-	0,			/* tp_as_mapping */
-	0,			/* tp_hash */
-	0,			/* tp_call */
-	0,			/* tp_str */
-	0,			/* tp_getattro */
-	0,			/* tp_setattro */
-	0,			/* tp_as_buffer */
-	Py_TPFLAGS_DEFAULT,	/* tp_flags */
-	"XML iter object",	/* tp_doc */
-	0,			/* tp_traverse */
-	0,			/* tp_clear */
-	0,			/* tp_richcompare */
-	0,			/* tp_weaklistoffset */
-	(getiterfunc)Iter_iter,	/* tp_iter */
-	(iternextfunc)Iter_next,/* tp_iternext */
-	0,			/* tp_methods */
-	0,			/* tp_members */
-	0,			/* tp_getset */
-	0,			/* tp_base */
-	0,			/* tp_dict */
-	0,			/* tp_descr_get */
-	0,			/* tp_descr_set */
-	0,			/* tp_dictoffset */
-	0,			/* tp_init */
-	0,			/* tp_alloc */
-	0			/* tp_new */
+	PyVarObject_HEAD_INIT(NULL, 0)
+	.tp_name = "piksemel.Iter",
+	.tp_basicsize = sizeof(Iter),
+	.tp_flags = Py_TPFLAGS_DEFAULT,
+	.tp_doc = "XML iter object",
+	.tp_iter = (getiterfunc)Iter_iter,
+	.tp_iternext = (iternextfunc)Iter_next,
 };
 
 static void Node_dealloc(Node *self);
@@ -221,52 +157,21 @@ static PyMethodDef Node_methods[] = {
 };
 
 static PyTypeObject Node_type = {
-	PyObject_HEAD_INIT(NULL)
-	0,			/* ob_size */
-	"piksemel.Node",	/* tp_name */
-	sizeof(Node),		/* tp_basicsize */
-	0,			/* tp_itemsize */
-	(destructor)Node_dealloc,/* tp_dealloc */
-	0,			/* tp_print */
-	0,			/* tp_getattr */
-	0,			/* tp_setattr  */
-	0,			/* tp_compare */
-	0,			/* tp_repr */
-	0,			/* tp_as_number */
-	0,			/* tp_as_sequence */
-	0,			/* tp_as_mapping */
-	0,			/* tp_hash */
-	0,			/* tp_call */
-	0,			/* tp_str */
-	0,			/* tp_getattro */
-	0,			/* tp_setattro */
-	0,			/* tp_as_buffer */
-	Py_TPFLAGS_DEFAULT,	/* tp_flags */
-	"XML node object",	/* tp_doc */
-	0,			/* tp_traverse */
-	0,			/* tp_clear */
-	0,			/* tp_richcompare */
-	0,			/* tp_weaklistoffset */
-	(getiterfunc)Node_iter,	/* tp_iter */
-	0,			/* tp_iternext */
-	Node_methods,		/* tp_methods */
-	0,			/* tp_members */
-	0,			/* tp_getset */
-	0,			/* tp_base */
-	0,			/* tp_dict */
-	0,			/* tp_descr_get */
-	0,			/* tp_descr_set */
-	0,			/* tp_dictoffset */
-	0,			/* tp_init */
-	0,			/* tp_alloc */
-	0			/* tp_new */
+	PyVarObject_HEAD_INIT(NULL, 0)
+	.tp_name = "piksemel.Node",
+	.tp_basicsize = sizeof(Node),
+	.tp_dealloc = (destructor)Node_dealloc,
+	.tp_flags = Py_TPFLAGS_DEFAULT,
+	.tp_doc = "XML node object",
+	.tp_iter = (getiterfunc)Node_iter,
+	.tp_methods = Node_methods,
 };
 
 static void
 Document_dealloc(Document *self)
 {
 	if (self->document) iks_delete(self->document);
-	self->ob_type->tp_free((PyObject *)self);
+	Py_TYPE(self)->tp_free((PyObject *)self);
 }
 
 static PyObject *
@@ -326,7 +231,7 @@ Node_iter(Node *self)
 	Iter *iter;
 
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
@@ -344,7 +249,7 @@ Node_dealloc(Node *self)
 	if (self->doc) {
 		Py_DECREF(self->doc);
 	}
-	self->ob_type->tp_free((PyObject *)self);
+	Py_TYPE(self)->tp_free((PyObject *)self);
 }
 
 static PyObject *
@@ -387,7 +292,7 @@ Node_data(Node *self)
 	PyObject *ret;
 
 	if (iks_type(self->node) != IKS_CDATA) {
-		PyErr_SetNone(NotData);
+		PyErr_SetString(NotData, "node is not a tag");
 		return NULL;
 	}
 
@@ -399,7 +304,7 @@ static PyObject *
 Node_name(Node *self)
 {
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
@@ -413,7 +318,7 @@ Node_attributes(Node *self, PyObject *args)
 	iks *attr;
 
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
@@ -421,7 +326,7 @@ Node_attributes(Node *self, PyObject *args)
 	if (!ret) return NULL;
 
 	for (attr = iks_attrib(self->node); attr; attr = iks_next(attr)) {
-		p = PyString_FromString(iks_name(attr));
+		p = PyUnicode_FromString(iks_name(attr));
 		if (p) PyList_Append(ret, p);
 	}
 
@@ -436,7 +341,7 @@ Node_getAttribute(Node *self, PyObject *args)
 	char *val;
 
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
@@ -460,7 +365,7 @@ Node_setAttribute(Node *self, PyObject *args)
 	char *value;
 
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
@@ -479,14 +384,14 @@ Node_setData(Node *self, PyObject *args)
     char *data;
 
     if (iks_type(self->node) != IKS_TAG) {
-        PyErr_SetNone(NotTag);
+        PyErr_SetString(NotTag, "node is not a tag");
         return NULL;
     }
 
     if (!PyArg_ParseTuple(args, "s", &data))
         return NULL;
 
-    iks_set_cdata(self->node, data, 0);
+    iks_set_cdata(self->node, data, strlen(data));
 
     Py_INCREF(Py_None);
     return Py_None;
@@ -499,7 +404,7 @@ Node_getTag(Node *self, PyObject *args)
 	char *name;
 
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
@@ -523,7 +428,7 @@ Node_getTagData(Node *self, PyObject *args)
 	char *data;
 
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
@@ -550,7 +455,7 @@ Node_tags(Node *self, PyObject *args)
 		return NULL;
 
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
@@ -573,7 +478,7 @@ Node_firstChild(Node *self)
 	iks *child;
 
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
@@ -712,13 +617,12 @@ static void
 prettify(struct makeup_ctx *ctx, iks *parent, iks *node)
 {
 	iks *x, *y, *a;
-	int i;
 
 	for (x = iks_child(node); x; x = iks_next(x)) {
 		if (iks_type(x) == IKS_TAG) {
 			if (ctx->can_indent) {
 				iks_insert_cdata(parent, "\n", 1);
-				for (i = 0; i < ctx->level; ++i) {
+				for (unsigned int i = 0; i < ctx->level; ++i) {
 					iks_insert_cdata(parent, "    ", 4);
 				}
 			}
@@ -733,7 +637,7 @@ prettify(struct makeup_ctx *ctx, iks *parent, iks *node)
 				--ctx->level;
 				if (!iks_next(x)) {
 					iks_insert_cdata(parent, "\n", 1);
-					for (i = 0; i < ctx->level - 1; ++i) {
+					for (unsigned int i = 0; i < ctx->level - 1; ++i) {
 						iks_insert_cdata(parent, "    ", 4);
 					}
 				}
@@ -755,7 +659,7 @@ Node_toPrettyString(Node *self, PyObject *args)
 	char *str;
 
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
@@ -783,7 +687,7 @@ Node_insertTag(Node *self, PyObject *args)
 	char *name;
 
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
@@ -840,14 +744,14 @@ Node_insertData(Node *self, PyObject *args)
 	char *value;
 
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
 	if (!PyArg_ParseTuple(args, "s", &value))
 		return NULL;
 
-	node = iks_insert_cdata(self->node, value, 0);
+	node = iks_insert_cdata(self->node, value, strlen(value));
 
 	return new_node(self->doc, node);
 }
@@ -897,7 +801,7 @@ Node_insertNode(Node *self, PyObject *args)
 	Node *node;
 
 	if (iks_type(self->node) != IKS_TAG) {
-		PyErr_SetNone(NotTag);
+		PyErr_SetString(NotTag, "node is not a tag");
 		return NULL;
 	}
 
@@ -994,41 +898,56 @@ static PyMethodDef methods[] = {
 	{ NULL, NULL, 0, NULL }
 };
 
-__attribute__((visibility("default")))
+static struct PyModuleDef piksemelmodule = {
+    PyModuleDef_HEAD_INIT,
+    "piksemel",      /* m_name */
+    NULL,            /* m_doc */
+    -1,              /* m_size */
+    methods          /* m_methods */
+};
+
 PyMODINIT_FUNC
-initpiksemel(void)
+PyInit_piksemel(void)
 {
-	PyObject *m;
+    PyObject *m = PyModule_Create(&piksemelmodule);
+    if (m == NULL)
+        return NULL;
 
-	m = Py_InitModule("piksemel", methods);
-	/* constants */
-	PyModule_AddIntConstant(m, "TAG", IKS_TAG);
-	PyModule_AddIntConstant(m, "ATTRIBUTE", IKS_ATTRIBUTE);
-	PyModule_AddIntConstant(m, "DATA", IKS_CDATA);
-	/* exceptions */
-	ParseError = PyErr_NewException("piksemel.ParseError", NULL, NULL);
-	Py_INCREF(ParseError);
-	PyModule_AddObject(m, "ParseError", ParseError);
-	NotTag = PyErr_NewException("piksemel.NotTag", NULL, NULL);
-	Py_INCREF(NotTag);
-	PyModule_AddObject(m, "NotTag", NotTag);
-	NotData = PyErr_NewException("piksemel.NotData", NULL, NULL);
-	Py_INCREF(NotData);
-	PyModule_AddObject(m, "NotData", NotData);
-	/* types */
-	Document_type.tp_new = PyType_GenericNew;
-	if (PyType_Ready(&Document_type) < 0)
-		return;
-	Py_INCREF(&Document_type);
-	Iter_type.tp_new = PyType_GenericNew;
-	if (PyType_Ready(&Iter_type) < 0)
-		return;
-	Py_INCREF(&Iter_type);
-	Node_type.tp_new = PyType_GenericNew;
-	if (PyType_Ready(&Node_type) < 0)
-		return;
-	Py_INCREF(&Node_type);
-	PyModule_AddObject(m, "Node", (PyObject *)&Node_type);
+    /* constants */
+    PyModule_AddIntConstant(m, "TAG", IKS_TAG);
+    PyModule_AddIntConstant(m, "ATTRIBUTE", IKS_ATTRIBUTE);
+    PyModule_AddIntConstant(m, "DATA", IKS_CDATA);
 
-	piksemel_module = m;
+    /* exceptions */
+    ParseError = PyErr_NewException("piksemel.ParseError", NULL, NULL);
+    Py_INCREF(ParseError);
+    PyModule_AddObject(m, "ParseError", ParseError);
+
+    NotTag = PyErr_NewException("piksemel.NotTag", NULL, NULL);
+    Py_INCREF(NotTag);
+    PyModule_AddObject(m, "NotTag", NotTag);
+
+    NotData = PyErr_NewException("piksemel.NotData", NULL, NULL);
+    Py_INCREF(NotData);
+    PyModule_AddObject(m, "NotData", NotData);
+
+    /* types */
+    Document_type.tp_new = PyType_GenericNew;
+    if (PyType_Ready(&Document_type) < 0)
+        return NULL;
+    Py_INCREF(&Document_type);
+
+    Iter_type.tp_new = PyType_GenericNew;
+    if (PyType_Ready(&Iter_type) < 0)
+        return NULL;
+    Py_INCREF(&Iter_type);
+
+    Node_type.tp_new = PyType_GenericNew;
+    if (PyType_Ready(&Node_type) < 0)
+        return NULL;
+    Py_INCREF(&Node_type);
+    PyModule_AddObject(m, "Node", (PyObject *)&Node_type);
+
+    piksemel_module = m;
+    return m;
 }
